@@ -1,0 +1,851 @@
+/* The landing page is always dark, whatever theme the app itself is using. */
+.page {
+  --bg: var(--landing-bg);
+  --ink: #e3e2de;
+  --ink-bright: #f6f5f1;
+  --ink-2: #a8a7a1;
+  --ink-3: #8f8e88;
+  --raised: #1b1b1a;
+  --raised-2: #232322;
+  --line: #2a2a28;
+  --line-2: #363633;
+  --block: #c7cdf3;
+  --block-hover: #e0e4fb;
+  --block-active: #aeb6e8;
+  --block-ink: #141413;
+  --block-ink-2: #2e376f;
+  --marker: #a9b1e8;
+  --selected: #4a5488;
+  --reading: #3a4270;
+  --due: #dda47e;
+  --over: #d98a5b;
+  --gutter: clamp(24px, 6.7vw, 120px);
+  --header-height: 64px;
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: normal;
+}
+
+.page a {
+  color: var(--ink);
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--marker);
+  outline-offset: 3px;
+}
+
+/* Type */
+
+.headline,
+.sceneTitle,
+.sectionTitle,
+.closingTitle {
+  color: var(--ink-bright);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.headline {
+  margin: 0 0 18px;
+  font-size: clamp(34px, 3.7vw, 56px);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.sceneTitle {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 3.1vw, 46px);
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.sectionTitle {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.closingTitle {
+  margin: 0 0 32px;
+  font-size: clamp(38px, 5.2vw, 80px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.text {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Button: the dashes are a runway centerline and roll on hover. */
+
+.page .button {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  padding: 13px 24px 20px;
+  background: var(--block);
+  color: var(--block-ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.page .button:hover {
+  background: var(--block-hover);
+}
+
+.page .button:active {
+  background: var(--block-active);
+  transform: translateY(1px);
+}
+
+.button > span {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: calc(100% + 30px);
+  height: 3px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--block-ink) 0 18px,
+    transparent 18px 30px
+  );
+}
+
+.button:hover > span,
+.button:focus-visible > span {
+  animation: roll 0.45s linear infinite;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(-30px);
+  }
+}
+
+/* Header: the top row of a calendar, with a "now" line under the current day. */
+
+.header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  height: var(--header-height);
+  align-items: stretch;
+  margin-bottom: calc(-1 * var(--header-height));
+  border-bottom: 1px solid var(--line-2);
+  background: var(--bg);
+  font-size: 16px;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 28px 0 var(--gutter);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.nav {
+  --cell: 148px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell)) auto;
+  margin-right: var(--gutter);
+  margin-left: auto;
+  border-right: 1px solid var(--line);
+}
+
+.nav a {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  border-left: 1px solid var(--line);
+  padding: 0 16px;
+  color: var(--ink-2);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.nav a::before {
+  position: absolute;
+  background: var(--block);
+  content: "";
+  inset: 0;
+  transform: translateY(101%);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav a > span {
+  position: relative;
+}
+
+.nav a[aria-current="true"] {
+  color: var(--ink-bright);
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--block-ink);
+}
+
+.nav a:hover::before,
+.nav a:focus-visible::before {
+  transform: none;
+}
+
+.nav a:focus-visible {
+  outline-offset: -4px;
+}
+
+.marker {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: var(--cell);
+  height: 3px;
+  background: var(--block);
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.marker::before {
+  position: absolute;
+  top: -4px;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--block);
+  content: "";
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.copy {
+  position: absolute;
+  top: 72px;
+  bottom: 72px;
+  left: var(--gutter);
+  display: flex;
+  width: min(31vw, 470px);
+  flex-direction: column;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.sceneCopy {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.heroAction {
+  margin-top: 26px;
+}
+
+.view {
+  position: absolute;
+  top: 76px;
+  right: clamp(12px, 3vw, 56px);
+  bottom: 36px;
+  left: 40%;
+  contain: layout style;
+  opacity: 0;
+  perspective: 1900px;
+  transition: opacity 0.3s;
+}
+
+.world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 880px;
+  height: 620px;
+  margin: -310px 0 0 -440px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.week {
+  width: 880px;
+  height: 620px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  transform-style: preserve-3d;
+}
+
+.dayNames {
+  position: absolute;
+  top: 0;
+  left: 56px;
+  display: grid;
+  width: 816px;
+  height: 64px;
+  align-items: center;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.dayNames span {
+  padding-left: 10px;
+}
+
+.weekGrid {
+  position: absolute;
+  top: 64px;
+  left: 56px;
+  width: 816px;
+  height: 540px;
+  border-top: 1px solid var(--line-2);
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size:
+    163.2px 100%,
+    100% 90px;
+}
+
+.hourLabels {
+  position: absolute;
+  top: 20px;
+  left: 14px;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 90px;
+}
+
+.event,
+.block {
+  width: 155px;
+  overflow: hidden;
+  border-radius: 4px;
+  padding: 8px 11px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.event {
+  position: absolute;
+}
+
+.class {
+  background: var(--line);
+  color: var(--ink-2);
+}
+
+.problems {
+  background: #1f3329;
+  color: #a4d0b6;
+}
+
+.essay {
+  background: #302945;
+  color: #c6b9ea;
+}
+
+.due {
+  position: absolute;
+  top: 571px;
+  left: 709px;
+  width: 163px;
+  height: 33px;
+  border-top: 2px solid var(--due);
+  padding: 0 11px;
+  color: var(--due);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.ghost {
+  width: 155px;
+  height: 86px;
+  border: 1.5px dashed var(--marker);
+  border-radius: 4px;
+  opacity: 0;
+}
+
+.block {
+  background: var(--block);
+  color: var(--block-ink);
+  font-weight: 700;
+  opacity: 0;
+}
+
+.blockTime {
+  position: relative;
+  margin-top: 3px;
+  color: var(--block-ink-2);
+  font-weight: 500;
+}
+
+.timeLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.now {
+  width: 163px;
+  height: 2px;
+  background: var(--marker);
+  opacity: 0;
+}
+
+.now::before {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--marker);
+  content: "";
+}
+
+.card,
+.checkin,
+.toast {
+  border: 1px solid var(--line-2);
+  background: var(--raised-2);
+  opacity: 0;
+}
+
+.card {
+  width: 500px;
+  height: 540px;
+  border-radius: 8px;
+  padding: 28px 30px;
+}
+
+.cardTitle,
+.checkinTitle {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cardDue {
+  margin: 4px 0 18px;
+  color: var(--due);
+  font-size: 17px;
+}
+
+.spec {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  padding: 14px 16px;
+  background: var(--raised);
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 27px;
+}
+
+.spec p {
+  position: relative;
+  margin: 0;
+}
+
+.scan {
+  width: 100%;
+  height: 27px;
+  background: var(--reading);
+  opacity: 0;
+}
+
+.rows {
+  margin-top: 14px;
+}
+
+.row {
+  display: flex;
+  height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line-2);
+  font-weight: 500;
+  will-change: transform, opacity;
+}
+
+.row span:last-child {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.checkin {
+  width: 440px;
+  border-radius: 8px;
+  padding: 26px 28px;
+}
+
+.checkinLabel {
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.checkinTitle {
+  margin: 6px 0 18px;
+}
+
+.percents {
+  position: relative;
+  display: grid;
+  height: 52px;
+  align-items: center;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-radius: 4px;
+  background: var(--raised);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.percents span {
+  position: relative;
+}
+
+.thumb {
+  top: 5px;
+  width: 76px;
+  height: 42px;
+  border-radius: 3px;
+  background: var(--selected);
+}
+
+.toast {
+  display: flex;
+  height: 60px;
+  align-items: center;
+  gap: 18px;
+  border-radius: 6px;
+  padding: 0 22px;
+  white-space: nowrap;
+}
+
+.toast strong {
+  color: var(--ink-bright);
+}
+
+.toast s {
+  margin-right: 4px;
+  color: var(--ink-2);
+}
+
+.progress {
+  position: absolute;
+  bottom: 28px;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress button {
+  position: relative;
+  width: 44px;
+  height: 28px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.progress button span {
+  position: absolute;
+  top: 13px;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--line-2);
+}
+
+.progress button .progressFill {
+  background: var(--block);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.page .skip {
+  margin-left: 14px;
+  padding: 8px 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.page .skip:hover {
+  color: var(--ink-bright);
+}
+
+/* Sections */
+
+.section {
+  border-top: 1px solid var(--line);
+  padding: clamp(64px, 7vw, 104px) var(--gutter);
+  scroll-margin-top: calc(var(--header-height) - 1px);
+}
+
+.pace {
+  display: grid;
+  align-items: center;
+  gap: 40px clamp(32px, 6vw, 88px);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.chart {
+  position: relative;
+}
+
+.chartGrid {
+  position: absolute;
+  top: 0;
+  right: 150px;
+  bottom: 0;
+  left: 150px;
+  border-right: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+
+.chartRow {
+  position: relative;
+  display: grid;
+  height: 52px;
+  align-items: center;
+  gap: 20px;
+  grid-template-columns: 130px minmax(0, 1fr) 130px;
+  font-size: 17px;
+}
+
+.chartName {
+  color: var(--ink-2);
+}
+
+.bar {
+  display: flex;
+  height: 26px;
+  transform-origin: left;
+}
+
+.plannedBar {
+  background: var(--block);
+}
+
+.nextBar {
+  border: 1.5px dashed var(--block);
+}
+
+.overBar {
+  background: var(--over);
+}
+
+.plannedText {
+  color: var(--block);
+}
+
+.overText {
+  color: var(--due);
+}
+
+.chartScale {
+  height: 30px;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.chartScale div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: right;
+}
+
+.chartNote {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.facts {
+  margin-top: 28px;
+}
+
+.fact {
+  display: grid;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  gap: 8px 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.fact h3 {
+  margin: 0;
+  color: var(--ink-bright);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.fact p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.closing {
+  padding-block: clamp(72px, 9vw, 136px);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 26px var(--gutter);
+  color: var(--ink-2);
+  font-size: 16px;
+  gap: 16px;
+}
+
+.footer nav {
+  display: flex;
+  gap: 24px;
+}
+
+.footer a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--ink-bright);
+  text-decoration: underline;
+}
+
+@media (max-width: 1180px) {
+  .nav {
+    --cell: 128px;
+  }
+
+  .nav a {
+    padding: 0 13px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav {
+    margin-right: 0;
+    border-right: 0;
+    grid-template-columns: auto;
+  }
+
+  .nav a {
+    padding: 0 24px;
+  }
+
+  .nav .sectionLink,
+  .marker {
+    display: none;
+  }
+
+  .copy {
+    top: 92px;
+    right: 24px;
+    bottom: auto;
+    left: 24px;
+    width: auto;
+    justify-content: flex-start;
+  }
+
+  .view {
+    top: 300px;
+    right: 0;
+    bottom: 56px;
+    left: 0;
+    overflow: hidden;
+  }
+
+  .progress {
+    bottom: 16px;
+    left: 24px;
+  }
+
+  .pace,
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chartRow {
+    gap: 10px;
+    grid-template-columns: 52px minmax(0, 1fr) 92px;
+    font-size: 15px;
+  }
+
+  .chartGrid,
+  .chartScale {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) and (max-height: 720px) {
+  .view {
+    top: 262px;
+  }
+
+  .sceneTitle {
+    margin-bottom: 8px;
+  }
+}

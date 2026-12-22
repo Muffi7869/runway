@@ -15,7 +15,7 @@ export type RouteOwnerStatus = "anonymous" | "not_owner" | "owner";
 export type RouteAction =
   | "pass"
   | "redirect_login"
-  | "redirect_root"
+  | "redirect_app"
   | "sign_out_and_redirect_private";
 
 export function isPublicPath(pathname: string): boolean {
@@ -24,6 +24,7 @@ export function isPublicPath(pathname: string): boolean {
 
 export function skipsOwnerCheck(pathname: string): boolean {
   return (
+    pathname === ROOT_PATH ||
     pathname === PRIVACY_PATH ||
     CRON_PATHS.some((path) => pathname === path)
   );
@@ -33,14 +34,8 @@ export function getRouteAction(
   pathname: string,
   ownerStatus: RouteOwnerStatus,
 ): RouteAction {
-  if (pathname === ROOT_PATH) {
-    return ownerStatus === "not_owner"
-      ? "sign_out_and_redirect_private"
-      : "pass";
-  }
-
   if (pathname === "/login" && ownerStatus === "owner") {
-    return "redirect_root";
+    return "redirect_app";
   }
 
   if (isPublicPath(pathname)) {

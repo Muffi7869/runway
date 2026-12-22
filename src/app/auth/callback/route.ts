@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     const ownerStatus = await getOwnerStatus(supabase);
 
     if (ownerStatus.status === "owner") {
-      return redirectTo(requestUrl, "/");
+      return redirectTo(requestUrl, "/week");
     }
 
     if (ownerStatus.status === "not_owner") {

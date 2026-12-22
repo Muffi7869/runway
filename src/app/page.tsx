@@ -1,43 +1,24 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 
-import { SignedOutShell } from "@/components/signed-out-shell";
+import { LandingPage } from "@/components/landing/landing-page";
 
-import { getRouteAction } from "../lib/auth/routing";
-import { getOwnerStatus } from "../lib/auth/server";
-import { createClient } from "../lib/db/server";
+const schibstedGrotesk = Schibsted_Grotesk({
+  display: "swap",
+  subsets: ["latin"],
+});
 
-export const metadata = {
+const title = "Runway: never cram the night before again";
+const description =
+  "Runway splits each assignment into steps, fits them around your classes, and replans every night from what you actually finished.";
+
+export const metadata: Metadata = {
+  title,
+  description,
   alternates: { canonical: "/" },
-  openGraph: { url: "/" },
+  openGraph: { title, description, url: "/" },
 };
 
-export default async function Home() {
-  const supabase = await createClient();
-  const ownerStatus = await getOwnerStatus(supabase);
-  const action = getRouteAction("/", ownerStatus.status);
-
-  if (ownerStatus.status === "owner") {
-    redirect("/week");
-  }
-
-  if (action === "sign_out_and_redirect_private") {
-    try {
-      await supabase.auth.signOut();
-    } catch {
-      // The redirect still denies access if cookie clearing fails.
-    }
-
-    redirect("/private");
-  }
-
-  return (
-    <SignedOutShell
-      action={
-        <Link className="ui-button ui-button--primary" href="/login">
-          Continue with Google
-        </Link>
-      }
-    />
-  );
+export default function Home() {
+  return <LandingPage fontClassName={schibstedGrotesk.className} />;
 }

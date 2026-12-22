@@ -32,11 +32,19 @@ describe("route access decisions", () => {
     expect(getRouteAction(pathname, "anonymous")).toBe("redirect_login");
   });
 
-  it("signs out a non-owner and sends them away from the landing page", () => {
-    expect(getRouteAction("/", "not_owner")).toBe(
-      "sign_out_and_redirect_private",
-    );
+  it("serves the landing page to everyone without an owner check", () => {
+    expect(skipsOwnerCheck("/")).toBe(true);
+    expect(getRouteAction("/", "anonymous")).toBe("pass");
+    expect(getRouteAction("/", "not_owner")).toBe("pass");
+    expect(getRouteAction("/", "owner")).toBe("pass");
   });
+
+  it.each(protectedPaths)(
+    "does not skip the owner check on a protected path: %s",
+    (pathname) => {
+      expect(skipsOwnerCheck(pathname)).toBe(false);
+    },
+  );
 
   it.each(protectedPaths)(
     "signs out a non-owner on a protected path: %s",
@@ -66,12 +74,8 @@ describe("route access decisions", () => {
     },
   );
 
-  it("lets the owner reach the landing route", () => {
-    expect(getRouteAction("/", "owner")).toBe("pass");
-  });
-
-  it("sends the owner away from the sign-in page", () => {
-    expect(getRouteAction("/login", "owner")).toBe("redirect_root");
+  it("sends the owner from the sign-in page into the app", () => {
+    expect(getRouteAction("/login", "owner")).toBe("redirect_app");
   });
 
   it("preserves the old public-path behavior", () => {

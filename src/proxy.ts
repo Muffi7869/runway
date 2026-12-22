@@ -84,8 +84,8 @@ export async function proxy(request: NextRequest) {
     return redirectWithCookies(request, response, "/login");
   }
 
-  if (action === "redirect_root") {
-    return redirectWithCookies(request, response, "/");
+  if (action === "redirect_app") {
+    return redirectWithCookies(request, response, "/week");
   }
 
   if (action === "sign_out_and_redirect_private") {

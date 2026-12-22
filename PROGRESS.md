@@ -66,6 +66,8 @@
 - [ ] Sign-in, Google connect and the reminder email work on runway.mrajkotwala.com
 - [ ] The old vercel.app link redirects to the new domain
 - [ ] Theme choice survives reload
+- [ ] Landing page: runway.mrajkotwala.com shows the public website, and the scroll animation is smooth on a laptop and a phone
+- [ ] Sign-in from /login lands on Week, and /login goes straight to Week when already signed in
 - [ ] Assignments ⋯ menu shows Edit, Done and Drop fully, including on the last row of a short card
 - [ ] Week ⋯ menu and the Classes Color popover also open fully
 
@@ -693,3 +695,12 @@ Counts are sequential network/database stages on the critical response path, not
 - Extended the rollback-only SQL runner with owner, stranger, anonymous, uniqueness, constraint, default, and calendar-array coverage for the V2 schema.
 - Decisions: `Show` uses only the visible array, `Busy` uses only the existing fixed array, `Exams` uses both the fixed and exam arrays, and `Hidden` uses none. Custom capacity is the only level with `custom_minutes`; Off has no custom value and resolves to zero in pure planning logic.
 - Known issues: Codex performed static SQL checks only. Mufaddal must apply the migration and run the rollback-only SQL runner before Part 2.
+
+### SITE-1 — Public landing page
+
+- Replaced the signed-out screen at `/` with a public landing page: an animated week that plays one scene per scroll, a pace example, a plain statement of where data goes, and links to the code, the privacy policy and sign-in. `/login` keeps the existing sign-in screen.
+- `/` is now the same for everyone and skips the owner check, so it makes no Supabase call. Every other route keeps its check. A signed-in owner who opens `/login`, and a successful sign-in, now go straight to `/week` instead of through `/`.
+- The animation is plain TypeScript that only changes transforms and opacity, stops when idle, turns itself off for reduced motion, and answers to wheel, touch and arrow keys. No dependency was added.
+- Added tests for the scene timeline, the landing markup and the changed route rules.
+- Decisions: the page is always dark and uses its own font and tokens, scoped to its CSS module; all demo content is invented.
+- Known issues: checked locally with type checks on the pure modules, the new and changed tests, and the rendered page in Chrome at laptop and phone sizes. Packages could not be installed in that environment, so the full type check and production build ran on Vercel, and `npm run lint` and the complete test suite still need one run.

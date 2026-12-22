@@ -166,6 +166,7 @@ html[data-theme="dark"] {
   --card-padding: 24px;
   --content-gap: 24px;
   --z-popup: 100;
+  --landing-bg: #141413;
   --background: var(--bg);
   --foreground: var(--ink);
   --card: var(--surface);
@@ -220,6 +221,13 @@ html[data-theme="dark"] {
   button, input, select, textarea { color: inherit; font: inherit; }
   a { color: var(--accent-ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* The public landing page is always dark and needs a sticky header. */
+  html:has([data-landing]) { background: var(--landing-bg); color-scheme: dark !important; }
+  html:has([data-landing]) body { overflow-x: visible; background: var(--landing-bg); }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-landing]) { scroll-behavior: smooth; }
+  }
 }
 
 .num { font-variant-numeric: tabular-nums; }
